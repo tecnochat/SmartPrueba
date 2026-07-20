@@ -1,0 +1,126 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-primary: #14162B;
+  --bg-secondary: #20233C;
+  --bg-tertiary: #262A45;
+  --bg-hover: #303558;
+  --color-primary: #22C55E;
+  --color-primary-hover: #16A34A;
+  --color-primary-active: #4ADE80;
+  --color-success: #22C55E;
+  --color-warning: #FBBF24;
+  --color-error: #EF4444;
+  --text-primary: #FFFFFF;
+  --text-secondary: #B8BED8;
+  --text-disabled: #7D84A8;
+  --border-color: #3A4065;
+  --separator-color: #2E3354;
+  --chat-user-bg: #22C55E;
+  --chat-user-text: #FFFFFF;
+  --chat-ai-bg: #2A2F4F;
+  --chat-ai-text: #F4F4F6;
+  --btn-primary-bg: #22C55E;
+  --btn-primary-hover: #16A34A;
+  --btn-primary-text: #FFFFFF;
+  --btn-secondary-bg: #2D3254;
+  --btn-secondary-hover: #383F67;
+  --btn-secondary-text: #D5D8F3;
+  --input-bg: #232744;
+  --input-border: #383F67;
+  --input-text: #FFFFFF;
+  --input-placeholder: #7F87B2;
+  --gradient-primary: linear-gradient(90deg, #22C55E 0%, #4ADE80 100%);
+  --shadow-main: 0px 8px 24px rgba(0, 0, 0, 0.35);
+}
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #3A4065;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #5A5F8A;
+}
+
+/* Animation for typing indicator */
+@keyframes bounce {
+  0%, 60%, 100% { transform: translateY(0); }
+  30% { transform: translateY(-4px); }
+}
+
+.animate-bounce {
+  animation: bounce 1.4s ease-in-out infinite;
+}
+
+/* Slide animation for config panel */
+@keyframes slide-right {
+  from { transform: translateX(100%); }
+  to { transform: translateX(0); }
+}
+
+.animate-slide-right {
+  animation: slide-right 0.2s ease-out;
+}
+
+/* Smooth transitions */
+* {
+  transition-property: background-color, border-color, color;
+  transition-duration: 150ms;
+  transition-timing-function: ease-in-out;
+}
+
+/* ── Safe area for mobile (notch / home indicator) ──────────────────── */
+.safe-bottom {
+  padding-bottom: env(safe-area-inset-bottom, 12px);
+}
+
+/* ── Markdown table styles ────────────────────────────────────────── */
+.markdown-content table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 12px 0;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid #3A4065;
+}
+.markdown-content thead { background: #303558; }
+.markdown-content th {
+  color: #fff; font-weight: 600; text-align: left;
+  padding: 10px 16px; border-bottom: 1px solid #3A4065;
+  white-space: nowrap;
+}
+.markdown-content td {
+  color: #B8BED8; padding: 10px 16px;
+  border-bottom: 1px solid #2E3354;
+}
+.markdown-content tr:last-child td { border-bottom: none; }
+.markdown-content strong { color: #4ADE80; font-weight: 600; }
+.markdown-content h1, .markdown-content h2, .markdown-content h3 { color: #fff; margin-top: 16px; margin-bottom: 8px; }
+.markdown-content h1 { font-size: 1.125rem; font-weight: 700; }
+.markdown-content h2 { font-size: 1rem; font-weight: 700; }
+.markdown-content h3 { font-size: 0.875rem; font-weight: 600; color: #4ADE80; }
+.markdown-content ul, .markdown-content ol { padding-left: 20px; margin: 8px 0; }
+.markdown-content li { color: #B8BED8; margin-bottom: 4px; }
+.markdown-content p { margin-bottom: 8px; line-height: 1.6; }
+.markdown-content p:last-child { margin-bottom: 0; }
+.markdown-content hr { border: none; border-top: 1px solid #2E3354; margin: 12px 0; }
+.markdown-content code { background: rgba(34, 197, 94, 0.15); color: #4ADE80; padding: 2px 6px; border-radius: 4px; font-size: 0.8125rem; }
+.markdown-content pre { background: #1E2235; border: 1px solid #3A4065; border-radius: 12px; padding: 16px; overflow-x: auto; margin: 12px 0; }
+.markdown-content pre code { background: none; color: #B8BED8; padding: 0; }

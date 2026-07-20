@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartSheets — Documentación Técnica del Proyecto</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+
+    <style>
+        :root {
+            --bg-color: #f6faf7;
+            --text-color: #1f2937;
+            --card-bg: #ffffff;
+            --primary-color: #22C55E;
+            --primary-dark: #16A34A;
+            --primary-light: #dcfce7;
+            --border-color: #e5e7eb;
+            --code-bg: #f0fdf4;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--bg-color);
+            margin: 0;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 960px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 40px 50px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+
+        h1, h2, h3 { color: #111827; margin-top: 1.5em; margin-bottom: 0.5em; }
+
+        h1 {
+            font-size: 2.25rem;
+            border-bottom: 3px solid var(--primary-color);
+            padding-bottom: 10px;
+        }
+
+        h2 {
+            font-size: 2rem;
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 8px;
+            color: #16A34A;
+        }
+
+        h3 { font-size: 1.2rem; color: #22C55E; }
+
+        p { margin-bottom: 1.25em; }
+
+        ul, ol { margin-bottom: 1.25em; padding-left: 20px; }
+
+        li { margin-bottom: 0.5em; }
+
+        code {
+            background-color: var(--code-bg);
+            padding: 0.2em 0.4em;
+            border-radius: 4px;
+            font-size: 0.9em;
+            color: #22C55E;
+            font-family: monospace;
+        }
+
+        pre {
+            background-color: var(--code-bg);
+            padding: 15px;
+            border-radius: 8px;
+            overflow-x: auto;
+            border: 1px solid #bbf7d0;
+        }
+
+        pre code { background-color: transparent; color: var(--text-color); padding: 0; }
+
+        hr { border: 0; height: 1px; background: var(--border-color); margin: 2rem 0; }
+
+        blockquote {
+            border-left: 4px solid var(--primary-color);
+            background: var(--primary-light);
+            margin: 1.5em 0;
+            padding: 1em 1.5em;
+            border-radius: 0 8px 8px 0;
+            font-style: italic;
+        }
+
+        blockquote p { margin-bottom: 0; }
+
+        .mermaid {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            margin: 20px 0;
+            display: flex;
+            justify-content: center;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.5em 0;
+        }
+
+        th, td {
+            border: 1px solid var(--border-color);
+            padding: 10px 14px;
+            text-align: left;
+        }
+
+        th {
+            background: var(--primary-light);
+            color: #16A34A;
+            font-weight: 600;
+        }
+
+        tr:nth-child(even) { background: #fafdfa; }
+
+        .tag-new {
+            display: inline-block;
+            background: #22C55E;
+            color: white;
+            padding: 1px 8px;
+            border-radius: 8px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            margin-left: 6px;
+            vertical-align: middle;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container" id="content">
+        <p>Cargando documentación...</p>
+    </div>
+
+<script type="text/markdown" id="md-content">
+# 🌿 SmartSheets: Motor de Agentes Inteligentes para Google Sheets
+
+
+
+## 🎯 Visión del Proyecto
+
+Crear una plataforma que permita construir **asistentes inteligentes** conectados a **Google Sheets** mediante un **Agente de IA**.
+
+El usuario únicamente conversa con un chat. El agente interpreta la intención, organiza la información, crea o modifica automáticamente la estructura de Google Sheets y responde como si fuera un asistente personal.
+
+Admite **entrada de voz** (Web Speech API), **streaming de respuestas**, **historial persistente** con SQLite y funciona como **PWA instalable** en dispositivos móviles.
+
+> *"No estamos construyendo una aplicación para Google Sheets. Estamos construyendo una plataforma de agentes de IA donde Google Sheets es la primera herramienta."*
+
+### Principios del Proyecto
+
+- ✅ **100% Open Source** — El código completo disponible para su descarga.
+- ✅ **Instalación gratuita** — Cualquiera puede instalarlo, modificarlo y desplegarlo donde quiera.
+- ✅ **BYOK (Bring Your Own Key)** — Cada usuario utiliza su propia API Key.
+- ✅ **Config 100% desde .env** — Sin formularios en la UI.
+- ✅ **Fácil despliegue** — Con Docker, Railway o donde prefieras.
+
+---
+
+## 🧠 Filosofía del Proyecto
+
+**No estamos creando una integración con Google Sheets.**
+
+Estamos creando un **motor de agentes**. Google Sheets será solamente la **primera herramienta**. En el futuro podrán agregarse:
+
+| Categoría | Herramientas |
+|-----------|-------------|
+| 📊 **Bases de Datos** | PostgreSQL, MySQL, Supabase |
+| 📋 **Gestión** | Notion, Airtable |
+| 📧 **Comunicación** | Gmail, Calendar, Drive |
+| 🔌 **APIs externas** | Y cualquier otra mediante conectores |
+
+Todo esto **sin cambiar el frontend**. El chat sigue siendo el mismo; solo se agregan herramientas al agente.
+
+---
+
+## 🛠️ Stack Tecnológico
+
+| Tecnología | Versión | Propósito |
+|-----------|---------|-----------|
+| **Node.js** | 22 LTS | Entorno de ejecución JavaScript |
+| **Python** | 3.13+ | Backend y lógica del agente |
+| **Next.js** | 15+ (App Router) | Frontend PWA con SSR |
+| **React** | 19+ | UI de componentes |
+| **FastAPI** | 0.139 | API REST |
+| **Google Sheets API** | v4 | Conexión con hojas de cálculo |
+| **Gemini API** | google-genai-sdk | Motor IA principal |
+| **OpenAI API** | Python SDK 1.x | Proveedor IA alternativo |
+| **DeepSeek API** | OpenAI-compatible | Proveedor IA alternativo |
+| **Claude API** | anthropic-sdk | Proveedor IA alternativo |
+| **SQLite** | 3.x | Persistencia de conversaciones |
+| **Docker** | 27+ | *Solo para empaquetado y despliegue al final* |
+| **Docker Compose** | v2.29+ | *Solo para despliegue con un comando* |
+
+---
+
+## 📋 Requisitos Técnicos
+
+| Recurso | Detalle | ¿Desde el inicio? |
+|---------|---------|-------------------|
+| **Node.js** | v22 LTS o superior | ✅ Sí |
+| **Python** | v3.13 o superior | ✅ Sí |
+| **Cuenta de Google Cloud** | Con Sheets API habilitada | ✅ Sí |
+| **Service Account** | Credenciales en JSON (desde .env) | ✅ Sí |
+| **API Key de Gemini/DeepSeek** | Según el proveedor que elijas | ✅ Sí |
+| **Editor de código** | VS Code, Cursor o similar | ✅ Sí |
+| **Git** | Control de versiones | ✅ Sí |
+| **Conexión a internet** | Para APIs de IA y dependencias | ✅ Sí |
+| **Docker + Docker Compose** | Solo al final para empaquetar | ❌ No (Módulo 10) |
+
+> **💻 Flujo de desarrollo:** Durante todo el curso trabajaremos en local ejecutando `uvicorn` para el backend y `npm run dev` para el frontend. Docker solo aparece al final, en el Módulo 10, como paso de empaquetado y despliegue.
+
+---
+
+## 🏗️ Arquitectura y Componentes
+
+### Vista General
+
+```mermaid
+flowchart TB
+    subgraph Frontend ["🌐 Frontend - Next.js 15 (PWA)"]
+        UI[Chat UI · Voz · Streaming]
+        HIST[Historial SQLite]
+        CONF[Panel Config · Read-only]
+    end
+
+    subgraph Backend ["⚡ Backend - FastAPI"]
+        API[API REST · CORS · Logging]
+    end
+
+    subgraph Agent ["🧠 AI Agent Core"]
+        RT[Agent Runtime<br>Ciclo · Prompts · Validación]
+        TM[Tool Manager<br>7 herramientas]
+        SM[Schema Manager<br>Estructura dinámica]
+        MEM[Memory Manager<br>SQLite persistente]
+    end
+
+    subgraph External ["🔗 Conexiones"]
+        GS[Google Sheets]
+        AI[Proveedores IA<br>Gemini · OpenAI · Claude · DeepSeek]
+    end
+
+    UI -->|HTTP / Audio| API
+    API --> RT
+    RT --> TM
+    RT --> SM
+    RT --> MEM
+    TM --> GS
+    SM --> GS
+    RT -.->|Selecciona| AI
+```
+
+### Flujo de Herramientas
+
+```mermaid
+flowchart LR
+    TM[🧠 Tool Manager]
+
+    T1[📊 consultar_sheet]
+    T2[✏️ registrar_cliente]
+    T3[💵 registrar_gasto]
+    T4[📄 crear_hoja]
+    T5[🔄 actualizar_registro]
+    T6[🧾 registrar_factura]
+    T7[📋 listar_hojas]:::new
+
+    TM --> T1
+    TM --> T2
+    TM --> T3
+    TM --> T4
+    TM --> T5
+    TM --> T6
+    TM --> T7
+
+    T1 --> GS[Google Sheets]
+    T2 --> GS
+    T3 --> GS
+    T4 --> SM[Schema Manager]
+    T5 --> GS
+    T6 --> GS
+    T7 --> GS
+
+    SM --> GS
+
+    classDef new fill:#22C55E,color:#fff
+```
+
+### Herramientas del Agente <span class="tag-new">7 tools</span>
+
+| Herramienta | Qué hace |
+|------------|----------|
+| `consultar_sheet()` | Lee datos de cualquier hoja del documento |
+| `registrar_cliente()` | Crea un nuevo cliente con nombre, email y teléfono |
+| `registrar_gasto()` | Agrega un gasto con categoría, monto y fecha |
+| `registrar_factura()` | Genera un registro de factura con importe y concepto |
+| `crear_hoja()` | Crea una nueva hoja dentro del documento |
+| `actualizar_registro()` | Modifica un registro existente buscándolo por ID |
+| `listar_hojas()` ⭐ | Descubre qué hojas existen en el documento (Google Sheets + LocalStorage) |
+
+### Componentes Principales
+
+- 🌐 **Next.js (PWA)** — Frontend responsive, modo móvil, instalable como app
+- 🎙️ **Reconocimiento de voz** — Web Speech API, transcripción en tiempo real, sin backend
+- ⚡ **Streaming de respuestas** — SSE para ver la respuesta mientras se genera
+- ⚡ **FastAPI Backend** — API REST con autenticación, logging y Swagger
+- 🧠 **Agent Runtime** — Corazón del proyecto: ciclo del agente, Tool Calling, validación y memoria
+- 📅 **Fecha/hora en contexto** — El agente sabe la fecha y hora actual
+- 🛠️ **Tool Manager** — 7 herramientas independientes que el agente decide ejecutar
+- 📐 **Schema Manager** — Conectado al Agent Runtime: crea hojas y columnas automáticamente
+- 💾 **Memory Manager** — Historial conversacional persistente con SQLite
+- 🤖 **Proveedor IA** — Intercambiable (Gemini, OpenAI, Claude, DeepSeek)
+
+---
+
+## 🎙️ Funcionalidad de Voz
+
+| Componente | Tecnología | Detalle |
+|-----------|-----------|---------|
+| **Micrófono** | Web Speech API | Nativa del navegador, no requiere backend |
+| **Transcripción** | SpeechRecognition | En tiempo real mientras el usuario habla |
+| **Auto-envío** | JavaScript | Al detener la grabación, se envía automáticamente |
+| **Compatibilidad** | Chrome, Edge, Safari | Firefox no soportado (el botón se oculta) |
+
+**Funciona en dispositivos móviles** como app instalada (PWA).
+
+---
+
+## 💡 Casos de Uso
+
+> *"En lugar de llenar formularios o escribir fórmulas, solo conversas con el asistente."*
+
+| Situación | Cómo funciona |
+|-----------|--------------|
+| 🏢 **CRM de clientes** | Dile al chat *"registra a María García, maria@email.com, 555-0123"* y el agente crea la fila automáticamente en la hoja de clientes |
+| 💰 **Control de gastos** | Dile *"gasté $45 en gasolina ayer"* y el agente categoriza, registra y actualiza el total en tu hoja de presupuesto |
+| 📄 **Facturación** | Dile *"genera factura #0042 a TechCorp por $1,200 por consultoría"* y crea el registro con fecha e importe |
+| 📊 **Reportes automáticos** | Pregunta *"¿cuánto hemos gastado este mes?"* y el agente consulta la hoja, suma y te responde al instante |
+| 🗂️ **Estructura dinámica** | Si necesitas un campo nuevo, el agente lo agrega solo — *"agrega una columna 'teléfono' a la hoja de clientes"* |
+| 🎙️ **Voz** | Di *"registra un gasto de 50 en internet"* y el agente transcribe, entiende y ejecuta |
+
+---
+
+## 📚 Módulos del Proyecto
+
+### Módulo 1 — Arquitectura del Proyecto
+Establece las bases: objetivos, tecnologías, Docker y estructura del monorepo.
+
+### Módulo 2 — Frontend (Next.js)
+Chat responsive con diseño PWA, historial de conversaciones, panel de configuración, entrada de voz y modo móvil.
+
+### Módulo 3 — Backend (FastAPI)
+API REST con endpoints, autenticación simple, variables de entorno y documentación automática con Swagger.
+
+### Módulo 4 — Agent Runtime ⭐
+**El corazón del proyecto.** Aquí se enseña:
+- Cómo piensa un agente
+- Tool Calling y ejecución de herramientas
+- Validación de respuestas
+- Sistema de prompts (con fecha/hora actual)
+- Gestión de memoria (SQLite persistente)
+- Ciclo completo del agente
+
+```mermaid
+flowchart TB
+    subgraph AgentCycle ["Ciclo del Agente"]
+        IN[🤔 Entrada del Usuario] --> FECHA[📅 Inyectar fecha/hora]
+        FECHA --> INT[🧠 Interpretar Intención]
+        INT --> DEC{🔍 ¿Requiere<br>herramienta?}
+
+        DEC -->|Sí| SM[📐 Schema Manager<br>Asegurar hojas/columnas]
+        SM --> SEL[🛠️ Seleccionar Herramienta]
+        DEC -->|No| RES[💬 Responder directamente]
+
+        SEL --> EXEC[⚡ Ejecutar Herramienta]
+        EXEC --> VAL[✅ Validar Resultado]
+        VAL --> DEC2{¿Resultado<br>válido?}
+        DEC2 -->|Sí| RES
+        DEC2 -->|No| RETRY[🔄 Reintentar con otro enfoque]
+        RETRY --> SEL
+
+        RES --> OUT[📤 Responder al usuario]
+        OUT --> MEM[💾 Guardar en Memoria SQLite]
+    end
+
+    IN --> AgentCycle
+```
+
+### Módulo 5 — Proveedor IA
+Gemini, OpenAI, Claude y DeepSeek. **Cambiar de proveedor implica modificar solo una línea en `.env`** (`ACTIVE_PROVIDER=...`).
+
+### Módulo 6 — Google Sheets
+Conexión mediante Service Account desde `GOOGLE_APPLICATION_CREDENTIALS_JSON` (variable de entorno). Lectura, escritura, actualización y creación de hojas. **Almacenamiento híbrido: intenta Sheets real, fallback a JSON local.**
+
+### Módulo 7 — Schema Manager ⭐
+**Conectado al Agent Runtime.** Responsabilidades:
+- Crear hojas automáticamente según las necesidades del agente
+- Detectar columnas existentes
+- Agregar columnas nuevas dinámicamente
+- Mantener la estructura coherente
+- Inferir tipos de datos (texto, número, fecha, email, monto)
+
+### Módulo 8 — Tool Manager
+Registro central de herramientas independientes. El agente recibe una nueva capacidad con solo agregar una función decorada. **7 herramientas registradas.**
+
+### Módulo 9 — Configuración
+Archivo `.env` con API Keys de Google, Gemini, Railway, etc. Toda la configuración centralizada. **Sin formularios en la UI.**
+
+### Módulo 10 — Docker (Al final)
+Todo el curso se desarrolló sin Docker. **Ahora** empaquetamos: creamos `Dockerfile` para FastAPI y otro para Next.js, los unimos con `docker-compose.yml` y probamos que todo funcione con un solo `docker compose up`.
+
+### Módulo 11 — Deploy
+Despliegue en Railway, GitHub y Deploy Button. README profesional.
+
+---
+
+## 📁 Organización del Repositorio
+
+```
+ai-sheet-platform/
+│
+├── apps/web/                     # Next.js 15+ (App Router)
+│   ├── src/
+│   │   ├── app/                  # layout, page, globals.css
+│   │   ├── components/           # ChatUI, MessageBubble, Sidebar, ConfigPanel
+│   │   ├── hooks/                # useChat, useConfig, useSpeechRecognition
+│   │   └── lib/                  # api.ts (API_BASE centralizada), types.ts
+│   ├── public/                   # logo.png, manifest.json, sw.js
+│   └── package.json
+│
+├── backend/
+│   ├── api/                      # FastAPI - Endpoints REST
+│   │   ├── routes/               # chat, config, sheets
+│   │   ├── models/               # Schemas Pydantic
+│   │   └── middleware.py         # Logging de requests
+│   │
+│   ├── agent/                    # Agent Runtime - Ciclo del agente
+│   │   ├── core/                 # agent.py + tool_calling.py
+│   │   ├── prompts/              # system.py (con fecha/hora)
+│   │   └── validation/           # validator.py
+│   │
+│   ├── services/                 # Sheets, Auth, Memory (SQLite), Local/ Hybrid storage
+│   ├── tools/                    # Tool Manager + 7 herramientas
+│   │   └── sheets/               # consultar, registrar_*, crear_*, listar_hojas
+│   │
+│   ├── schema_manager/           # Schema Manager (CONECTADO)
+│   ├── providers/                # Gemini, OpenAI, Claude, DeepSeek
+│   ├── data/sheets/              # Almacenamiento local JSON
+│   ├── __tests__/                # 40 tests
+│   └── requirements.txt
+│
+├── docker/                       # Dockerfiles + docker-compose
+├── start_backend.bat             # Script inicio Windows
+├── start_frontend.bat            # Script inicio Windows
+├── .env.example
+├── .gitignore
+├── Makefile
+└── README.md
+```
+
+---
+
+## 🧪 Tests
+
+```bash
+cd backend && python -m pytest __tests__/ -v
+```
+
+| Módulo | Tests | Cubre |
+|--------|-------|-------|
+| Agent Runtime | 15 | ToolCaller, Validator, SystemPrompt |
+| API endpoints | 9 | Health, Chat, Config, Sheets |
+| Services | 10 | SheetsMemoryService, LocalStorage |
+| Tools | 6 | Decorador @tool, Registry |
+
+---
+
+## 🔗 Enlaces y Recursos
+
+### Repositorio y Documentación
+| Recurso | URL |
+|---------|-----|
+| 🌿 Repositorio GitHub | *(se publicará durante el video)* |
+| Documentación de Next.js | https://nextjs.org/docs |
+| Documentación de FastAPI | https://fastapi.tiangolo.com |
+| Google Sheets API v4 | https://developers.google.com/sheets/api |
+| Gemini API | https://ai.google.dev/gemini-api/docs |
+| OpenAI API | https://platform.openai.com/docs |
+| DeepSeek API | https://platform.deepseek.com/api_keys |
+| Claude API | https://docs.anthropic.com |
+| Web Speech API | https://developer.mozilla.org/en-US/docs/Web/API/Web_Speech_API |
+
+### APIs Keys — ¿Dónde obtenerlas?
+
+| Llave | Dónde conseguirla |
+|-------|-------------------|
+| 🔑 **Gemini API Key** | https://aistudio.google.com — gratuita con límites generosos |
+| 🔑 **OpenAI API Key** | https://platform.openai.com/api-keys — requiere saldo |
+| 🔑 **DeepSeek API Key** | https://platform.deepseek.com/api_keys — muy económica |
+| 🔑 **Anthropic API Key** | https://console.anthropic.com — requiere saldo |
+| 🔑 **Google Cloud Credentials** | https://console.cloud.google.com/apis/credentials — Service Account |
+
+---
+
+## 🌟 La Idea Central
+
+> *"No estamos construyendo una aplicación para Google Sheets. Estamos construyendo una plataforma de agentes de IA donde Google Sheets es la primera herramienta."*
+
+Cada nueva funcionalidad (Notion, PostgreSQL, Gmail, WhatsApp, etc.) será simplemente una **herramienta más** del mismo agente. Esto hace que el proyecto sea:
+
+- 🚀 **Escalable** — Crece sin límites
+- 🧩 **Coherente** — Todo conecta con todo
+- 👥 **Atractivo** — Para comunidad open source y uso profesional
+- 💡 **Didáctico** — Ideal para aprender arquitectura de agentes IA
+- 🎙️ **Multimodal** — Chat, voz y (próximamente) imágenes
+</script>
+
+    <script>
+        mermaid.initialize({ startOnLoad: false, theme: 'default', themeVariables: {
+            primaryColor: '#22C55E',
+            primaryTextColor: '#fff',
+            primaryBorderColor: '#16A34A',
+            lineColor: '#22C55E',
+            secondaryColor: '#dcfce7',
+            tertiaryColor: '#f0fdf4',
+            fontSize: '20px'
+        }});
+
+        async function loadMarkdown() {
+            try {
+                const markdownText = document.getElementById('md-content').textContent;
+                const htmlContent = marked.parse(markdownText);
+                document.getElementById('content').innerHTML = htmlContent;
+
+                const codeBlocks = document.querySelectorAll('code.language-mermaid');
+                codeBlocks.forEach((block) => {
+                    const mermaidCode = block.textContent;
+                    const div = document.createElement('div');
+                    div.className = 'mermaid';
+                    div.textContent = mermaidCode;
+                    block.parentElement.replaceWith(div);
+                });
+
+                await mermaid.run();
+
+            } catch (error) {
+                document.getElementById('content').innerHTML = `
+                    <h2 style="color: red;">Error al cargar la documentación</h2>
+                    <p>Detalle del error: ${error.message}</p>
+                `;
+            }
+        }
+
+        window.onload = loadMarkdown;
+    </script>
+</body>
+</html>

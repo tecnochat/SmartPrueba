@@ -1,0 +1,20 @@
+FROM python:3.13-slim AS builder
+WORKDIR /app
+COPY backend/requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+
+FROM python:3.13-slim
+RUN useradd -r -u 10001 app
+WORKDIR /app
+
+COPY --from=builder /usr/local/lib/python3.13/site-packages /usr/local/lib/python3.13/site-packages
+COPY --from=builder /usr/local/bin/uvicorn /usr/local/bin/uvicorn
+COPY backend/ .
+
+RUN mkdir -p /app/data/sheets && chown -R app:app /app/data
+USER app
+
+EXPOSE 8000
+HEALTHCHECK CMD python -c "import urllib.request,os; urllib.request.urlopen('http://localhost:' + os.environ.get('PORT', '8000') + '/health/live').read()" || exit 1
+
+CMD ["sh", "-c", "uvicorn api.main:app --host 0.0.0.0 --port ${PORT:-8000}"]

@@ -1,0 +1,6 @@
+{
+  "name": "smartsheets",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Motor de Agentes Inteligentes para Google Sheets"
+}
